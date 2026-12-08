@@ -1,6 +1,6 @@
 # OB-Company-Enrichment (Firmographics)
 
-Open, independent benchmark of company enrichment APIs on human-reviewed companies. Every tool receives the same company domain and returns five firmographic fields: headquarters, industry, employee band, founding year and LinkedIn URL. Each field is graded against verified ground truth. Tools in the code: Apollo, People Data Labs, ZoomInfo, Coresignal, CompanyEnrich, PredictLeads, Nimble, Parallel, Exa and Seltz.
+Open, independent benchmark of company enrichment APIs on human-reviewed companies. Every tool receives the same company domain and returns five firmographic fields: headquarters, industry, employee band, founding year and LinkedIn URL. Each field is graded against verified ground truth. Tools in the code: Apollo, People Data Labs, ZoomInfo, Coresignal, CompanyEnrich, PredictLeads, Nimble, Parallel, Exa, Seltz and Firecrawl (agent, and the hosted MCP tools driven by the harness's own model).
 
 **Live leaderboard:** [openbenchmarks.com/company-enrichment](https://openbenchmarks.com/company-enrichment) · **Public dataset:** [`openbenchmarks/OB-Company-Enrichment-Firmographics`](https://huggingface.co/datasets/openbenchmarks/OB-Company-Enrichment-Firmographics)
 
@@ -20,9 +20,11 @@ Every tool receives the same company domains and is evaluated on five structured
 
 ## Tools evaluated
 
-10 tools configured in [`tools/`](tools/README.md):
+11 tools configured in [`tools/`](tools/README.md):
 
-`apollo`, `company-enrich`, `coresignal`, `exa`, `nimble`, `parallel`, `people-data-labs`, `predictleads`, `seltz`, `zoominfo`
+`apollo`, `company-enrich`, `coresignal`, `exa`, `firecrawl`, `nimble`, `parallel`, `people-data-labs`, `predictleads`, `seltz`, `zoominfo`
+
+`firecrawl-mcp` hands the harness's own extraction model Firecrawl's hosted MCP tools (web search, page scrape, Alexandria library search and read) and lets it choose which to call; each data call counts as one tool call against `max_tool_calls`, each scrape against `max_fetches`.
 
 ## Dataset
 
