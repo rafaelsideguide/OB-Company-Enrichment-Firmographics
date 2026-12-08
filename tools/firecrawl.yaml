@@ -15,3 +15,28 @@ setups:
       unit: credit
       source: https://www.firecrawl.dev/pricing
       note: Credits per run vary (creditsUsed in each answer; median 38 on the funding benchmark). $0.00083 per credit is the Standard plan, $83 per month for 100,000 credits.
+  firecrawl-mcp:
+    class: main
+    endpoint: MCP https://mcp.firecrawl.dev/v2/mcp
+    env:
+    - FIRECRAWL_API_KEY
+    - OPENAI_API_KEY
+    settings:
+      mcp: true
+      tools:
+      - firecrawl_search
+      - firecrawl_scrape
+      - alexandria_library_search
+      - alexandria_library_read
+      max_tool_calls: 8
+      max_fetches: 4
+      max_workers: 4
+      extractor:
+        model: gpt-5.6-terra
+        reasoning_effort: medium
+    pricing:
+      usd: 0.00083
+      unit: credit
+      source: https://www.firecrawl.dev/pricing
+      note: search 2 credits, scrape 1 credit, Alexandria reads 1 to 15 credits per provider; the harness counts calls, not credits, for now. Extraction-model tokens are billed on top.
+    note: The harness's own extraction model gets Firecrawl's hosted MCP tools (web search, page scrape, Alexandria library search and read) and chooses which to call; Alexandria returns typed, sourced provider records instead of raw page text. Each data call (search, library read) counts as one of max_tool_calls, each scrape as one of max_fetches, and free catalogue browsing is capped at max_tool_calls. Latency is our clock over the whole tool loop, model turns included, unlike the Nimble and Seltz search setups.
