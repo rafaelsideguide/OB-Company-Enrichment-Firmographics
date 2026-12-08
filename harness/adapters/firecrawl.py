@@ -171,6 +171,8 @@ class FirecrawlMcp(Adapter):
         conversation: list[Any] = [
             {"role": "system", "content": instruction(company.name, company.domain)
              + MCP_TOOLS_NOTE.format(calls=self.max_tool_calls, fetches=self.max_fetches)},
+            # The server's own instructions follow, as an MCP client adds them.
+            *([{"role": "system", "content": mcp.system_instructions()}] if mcp.system_instructions() else []),
             {"role": "user", "content": json.dumps({"company_name": company.name, "company_domain": company.domain})},
         ]
         tools = mcp.tool_specs(allow_fetch=self.max_fetches > 0)

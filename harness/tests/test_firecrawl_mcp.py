@@ -27,6 +27,9 @@ class FakeMcp:
     def tool_specs(self, *, allow_fetch: bool = True) -> list[dict[str, Any]]:
         return [{"type": "function", "name": n, "parameters": {}} for n in NAMES if allow_fetch or n != "firecrawl_scrape"]
 
+    def system_instructions(self) -> str:
+        return "Find a task's data source first."
+
     def is_free(self, name: str) -> bool:
         return name == "alexandria_library_search"
 
